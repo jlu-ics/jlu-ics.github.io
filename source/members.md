@@ -51,6 +51,18 @@ data:
 #   sub:
 - section: 在读博士生
   sub:
+  - name: 梁佳泉
+    subtitle: 2026级
+    note: 数据库系统
+    picture: /uploads/members/梁佳泉.jpg
+  - name: 徐彦威
+    subtitle: 2026级
+    note: 大模型越狱攻击
+    picture: /uploads/members/徐彦威.jpg
+  - name: 康亚哲
+    subtitle: 2026级
+    note: 人工智能安全
+    picture: /uploads/members/康亚哲.jpg
   - name: 裴辰举
     subtitle: 2025级
     note: 可信计算
@@ -63,36 +75,76 @@ data:
     subtitle: 2024级
     note: 具身智能
     picture: /uploads/members/于济铭.jpg
-  - name: 马琳
-    subtitle: 2023级
-    note: 因果学习
-    picture: /uploads/members/马琳.jpg
-  - name: 张嘉乐
-    subtitle: 2022级
-    note: 量子机器学习
-    picture: /uploads/members/张嘉乐.png
   - name: 王子正
     subtitle: 2021级
     note: 
     picture: /uploads/akkarin.png
-  - name: 王国毓
-    subtitle: 2021级
-    note: 存储引擎
-    picture: /uploads/members/王国毓.jpeg
-  - name: 李帅
-    subtitle: 2021级
-    note: 分布式学习
-    picture: /uploads/members/李帅.jpg
 - section: 在读硕士生
   sub:
+  - name: 郭竹轩
+    subtitle: 2027级
+    note: 大模型安全
+    picture: /uploads/members/郭竹轩.jpg
+  - name: 娄永强
+    subtitle: 2026级
+    note: 具身智能
+    picture: /uploads/members/娄永强.jpg
+  - name: 王宇彤
+    subtitle: 2026级
+    note: 大模型安全
+    picture: /uploads/members/王宇彤.jpg
+  - name: 野圣洁
+    subtitle: 2026级
+    note: 机密计算系统
+    picture: /uploads/members/野圣洁.jpg
+  - name: 卢梓雨
+    subtitle: 2026级
+    note: 具身智能
+    picture: /uploads/members/卢梓雨.jpg
+  - name: 司涵
+    subtitle: 2026级
+    note: 具身智能
+    picture: /uploads/members/司涵.jpg
+  - name: 谭昭洲
+    subtitle: 2026级
+    note: 生物信息学
+    picture: /uploads/members/谭昭洲.jpg
+  - name: 姚腾达
+    subtitle: 2026级
+    note: 大模型公平性
+    picture: /uploads/members/姚腾达.jpg
+  - name: 唐雨欣
+    subtitle: 2026级
+    note: 分布式存储系统
+    picture: /uploads/members/唐雨欣.jpg
+  - name: 朱牧峰
+    subtitle: 2026级
+    note: 大模型安全
+    picture: /uploads/members/朱牧峰.jpg
+  - name: 王昊涵
+    subtitle: 2026级
+    note: 大模型安全
+    picture: /uploads/members/王昊涵.jpg
+  - name: 王铂涵
+    subtitle: 2026级
+    note: 大模型安全
+    picture: /uploads/members/王铂涵.jpg
+  - name: 李明桢
+    subtitle: 2026级
+    note: 多模态大模型
+    picture: /uploads/members/李明桢.jpg
+  - name: 贾杰才
+    subtitle: 2026级
+    note: 大模型推理优化
+    picture: /uploads/members/贾杰才.jpg
   - name: 魏永超
     subtitle: 2025级
     note: 大模型安全
     picture: /uploads/members/魏永超.jpg
   - name: 刘博文
     subtitle: 2025级
-    note: 存储引擎
-    picture: /uploads/members/刘博文.jpg
+    note: 机密计算系统
+    picture: /uploads/members/刘博文.png
   - name: 夏雨豪
     subtitle: 2025级
     note: 时序大模型
@@ -123,7 +175,7 @@ data:
     picture: /uploads/members/王毅博.jpg
   - name: 华根达
     subtitle: 2025级
-    note: 存储引擎
+    note: 分布式存储系统
     picture: /uploads/members/华根达.jpeg
   - name: 赵雯理
     subtitle: 2025级
@@ -149,12 +201,28 @@ data:
     subtitle: 2023级
     note: 文件系统
     picture: /uploads/akkarin.png
-  - name: 马海睿
-    subtitle: 2023级
-    note: IDS
-    picture: /uploads/members/马海睿.jpeg
 - section: 已毕业学生
   sub:
+  - name: 马琳
+    subtitle: 2023级博士
+    note: 海南大学
+    # picture: /uploads/members/马琳.jpg
+  - name: 张嘉乐
+    subtitle: 2022级博士
+    note: 国盾量子
+    # picture: /uploads/members/张嘉乐.png
+  - name: 王国毓
+    subtitle: 2021级
+    note: 中国科学技术大学
+    # picture: /uploads/members/王国毓.jpeg
+  - name: 李帅
+    subtitle: 2021级博士
+    note: 长春大学
+    # picture: /uploads/members/李帅.jpg
+  - name: 马海睿
+    subtitle: 2023级硕士
+    note: 北京航空航天大学
+    # picture: /uploads/members/马海睿.jpeg
   - name: 韩庆奇
     subtitle: 2022级博士
     note: 吉林大学仿生科学与工程学院博士后
