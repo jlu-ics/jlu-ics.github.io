@@ -1,0 +1,37 @@
+<header id="header" class="header{% if header_absolute %} header-absolute{% endif %}">
+	<div class="container">
+		<nav class="navbar d-flex align-items-center">
+			<a class="brand" href="/">
+				<img class="logo lazyload" data-src="/uploads/logo/wider.png" alt="JLU ICS Lab" role="img">
+				
+				<img class="logo lazyload" data-src="/uploads/logo/nscenter.png" alt="JLU ICS Lab" role="img">
+				
+			</a>
+			<ul class="main-nav">
+  <li class="nav-item ">
+    <a class="nav-item-link" href="/">首页</a>
+  </li>
+  <li class="nav-item ">
+    <a class="nav-item-link" href="/members">成员</a>
+  </li>
+  <li class="nav-item ">
+    <a class="nav-item-link" href="/studies">研究方向</a>
+  </li>
+  <li class="nav-item ">
+    <a class="nav-item-link" href="/publications">学术成果</a>
+  </li>
+  <li class="nav-item {% if current_path == "/posts/" %}active{% endif %}">
+    <a class="nav-item-link" href="/posts">新闻</a>
+  </li>
+  <li class="nav-item ">
+    <a class="nav-item-link" href="/about">关于</a>
+  </li>
+</ul>
+		</nav>
+		<a id="mobile-nav-toggle">
+			<span class="mobile-nav-toggle-bar"></span>
+			<span class="mobile-nav-toggle-bar"></span>
+			<span class="mobile-nav-toggle-bar"></span>
+		</a>
+	</div>
+</header>

@@ -1,0 +1,17 @@
+<article id="post-{{ post.slug }}" class="article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="card rounded">
+    <div class="card-body bg-light">
+      <h5 class="article-title mb-0 line-clamp line-clamp-1" itemprop="name">
+        <a href="{{ post.path }}">{{ post.title }}</a>
+      </h5>
+      <time class="text-gray" datetime="{{ post.date }}" itemprop="datePublished">
+  {{ post.date | date(format="%Y-%m-%d") }}
+</time>
+      <div class="card-text mt-3 line-clamp line-clamp-2">{{ post.content | striptags }}</div>
+      <hr class="hr">
+      <div class="article-more-link">
+        <a href="{{ post.path }}">Read More</a>
+      </div>
+    </div>
+  </div>
+</article>

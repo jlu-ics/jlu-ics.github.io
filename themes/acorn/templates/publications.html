@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{% if page.title %}{{ page.title }} | {% endif %} {{ config.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="banner mb-5"
+style="background-image: url({% if page.extra.banner %}{{ page.extra.banner }}{% else %}/uploads/wangxianghao-building.jpg{% endif %})">
+  <div class="banner-text text-center">
+    <!-- page-type-title -->
+    <h1 class="page-type-title">{{ page.title }}</h1>
+    <!-- page-type-slogan -->
+    <h4 class="slogan font-w-lighter">
+    {% if page.extra.subtitle %}{{ page.extra.subtitle }}{% else %}ICS Lab{% endif %}
+    </h4>
+  </div>
+</div>
+  <article id="publications-" class="article article-type-publications" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-inner">
+    <header class="article-header">
+    </header>
+    <div class="article-entry" itemprop="articleBody">
+      {% for sec in page.extra.data %}
+        <h2>{{ sec.section }}</h2>
+        <div class="publications-container">
+          {% for pub in sec.sub %}
+            <div class="publication">
+              <h6>{% if pub.date %}<span style="color:blue;font-weight:normal;">[{{ pub.date }}] </span>{% endif %}<a {% if pub.link %} href="{{ pub.link }}" {% endif %}>{{ pub.title }}</a>{% if pub.source %}&nbsp;<a style="border: none;" href="{{ pub.source }}"><sup>[source]</sup></a>{% endif %}</h6>
+              <p>{{ pub.authors | markdown | safe }}</p>
+              <p>{{ pub.published | markdown | safe }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <style>
+        .article-entry .publication {
+          line-height: 1.5rem;
+          margin-bottom: 2rem;
+        }
+      </style>
+    </div>
+    <footer class="article-footer">
+    </footer>
+  </div>
+</article>
+</div>
+{% endblock content %}

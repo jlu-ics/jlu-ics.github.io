@@ -1,0 +1,10 @@
+/* fade image in after load */
+.lazyload,
+.lazyloading {
+  opacity: 0;
+}
+.lazyloaded {
+  opacity: 1;
+  // NOTE: original stylus dropped the 300ms (compiled output: transition: opacity)
+  transition: opacity;
+}

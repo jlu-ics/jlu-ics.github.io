@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Archives |  {{ config.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-heading">
+  <!-- page-type-title -->
+  <h1 class="page-type-title">Archives</h1>
+  <!-- page-type-slogan -->
+  <h5 class="slogan font-w-lighter text-gray">
+    
+    ICS Lab
+    
+  </h5>
+</div>
+  {% set_global last_year = "" %}
+  {% for post in paginator.pages %}
+    {% set y = post.date | date(format="%Y") %}
+    {% if y != last_year %}
+      {% if last_year != "" %}
+  </div>
+    </div>
+  </div>
+</section>
+      {% endif %}
+      {% set_global last_year = y %}
+  <section class="archives-wrap">
+  <div class="archive-year-wrap">
+    <span class="archive-year">{{ y }}</span>
+  </div>
+  <div class="archives">
+    <div class="row flex-wrap">
+      <div class="col-3" style="width: 100%;">
+    {% endif %}
+        <div style="margin: 1rem;">
+          {% include "article-card.html" %}
+        </div>
+  {% endfor %}
+  </div>
+    </div>
+  </div>
+</section>
+  {% if paginator.number_pagers > 1 %}
+  <nav id="page-nav">
+    {% if paginator.previous %}
+      <a class="extend prev" rel="prev" href="{% if paginator.current_index == 2 %}/posts/{% else %}/posts/page/{{ paginator.current_index - 1 }}/{% endif %}">&laquo; Prev</a>
+    {% endif %}
+    {% for i in range(end=paginator.number_pagers) %}
+      {% set pn = i + 1 %}
+      {% if pn == paginator.current_index %}
+        <span class="page-number current">{{ pn }}</span>
+      {% elif pn == 1 %}
+        <a class="page-number" href="/posts/">{{ pn }}</a>
+      {% else %}
+        <a class="page-number" href="/posts/page/{{ pn }}/">{{ pn }}</a>
+      {% endif %}
+    {% endfor %}
+    {% if paginator.next %}
+      <a class="extend next" rel="next" href="/posts/page/{{ paginator.current_index + 1 }}/">Next &raquo;</a>
+    {% endif %}
+    <style>
+      #page-nav .page-number, #page-nav .prev, #page-nav .next {
+        margin: 0.6rem;
+      }
+    </style>
+  </nav>
+  {% endif %}
+</div>
+{% endblock content %}

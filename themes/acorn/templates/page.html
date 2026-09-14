@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{% if page.title %}{{ page.title }} | {% endif %} {{ config.title }}{% endblock %}
+
+{% block content %}
+{% if page.components[0] == "posts" %}
+<div class="container">
+  <article id="post-{{ page.slug }}" class="article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-cover mb-5">
+  </div>
+  <div class="article-inner">
+    <header class="article-header">
+      <h1 class="article-title" itemprop="name">
+        {{ page.title }}
+      </h1>
+      <div class="article-meta">
+        <time class="text-gray" datetime="{{ page.date }}" itemprop="datePublished">
+  {{ page.date | date(format="%Y-%m-%d") }}
+</time>
+      </div>
+    </header>
+    <div class="article-entry" itemprop="articleBody">
+      {{ page.content | safe }}
+    </div>
+    <footer class="article-footer">
+    </footer>
+  </div>
+  {% set posts_section = get_section(path="posts/_index.md") %}{% set posts = posts_section.pages %}
+  {% set_global prev_post = "" %}
+  {% set_global next_post = "" %}
+  {% set_global found = false %}
+  {% for p in posts %}
+    {% if found %}
+      {% if next_post == "" %}{% set_global next_post = p %}{% endif %}
+    {% else %}
+      {% if p.path == page.path %}
+        {% set_global found = true %}
+      {% else %}
+        {% set_global prev_post = p %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if prev_post != "" or next_post != "" %}
+<nav class="article-nav pt-4 mt-3" id="article-nav">
+  {% if prev_post != "" %}
+    <a href="{{ prev_post.path }}" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Newer</strong>
+      <div class="article-nav-title">
+        {{ prev_post.title }}
+      </div>
+    </a>
+  {% endif %}
+  {% if next_post != "" %}
+    <a href="{{ next_post.path }}" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">{{ next_post.title }}</div>
+    </a>
+  {% endif %}
+</nav>
+  {% endif %}
+</article>
+</div>
+{% else %}
+<div class="container">
+  {% include "banner.html" %}
+  <article id="page-" class="article article-type-page" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-inner">
+    <header class="article-header">
+    </header>
+    <div class="article-entry" itemprop="articleBody">
+      {{ page.content | safe }}
+    </div>
+    <footer class="article-footer">
+    </footer>
+  </div>
+</article>
+</div>
+{% endif %}
+{% endblock content %}

@@ -1,0 +1,36 @@
+// Borders
+$rounded: (
+  "-0": 0,
+  "": 0.4rem,
+  "-spacer": 1rem,
+  "-circle": 50%,
+);
+
+.border {
+  border-style: solid;
+  border-width: $border-width;
+  border-color: $border-color;
+}
+
+@each $name in (none dotted solid double dashed) {
+  .border-#{$name} {
+    border-style: $name;
+  }
+}
+
+// NOTE: original stylus dropped the `!important` here (compiled output has none)
+@each $name, $value in $rounded {
+  .rounded#{$name} {
+    border-radius: $value;
+  }
+}
+
+.rounded-top {
+  border-top-left-radius: $border-radius-value !important;
+  border-top-right-radius: $border-radius-value !important;
+}
+
+.rounded-bottom {
+  border-bottom-left-radius: $border-radius-value !important;
+  border-bottom-right-radius: $border-radius-value !important;
+}

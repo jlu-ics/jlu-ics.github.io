@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{% if section.title %}{{ section.title }} | {% endif %} {{ config.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row flex-wrap">
+    <div class="col-3" style="width: 100%;">
+      {% for post in section.pages %}
+        <div style="margin: 1rem;">
+          {% include "article-card.html" %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock content %}

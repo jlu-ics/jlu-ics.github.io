@@ -1,0 +1,5 @@
+name = "acorn"
+description = "A port of the Acorn theme for the JLU ICS Lab site"
+license = "MIT"
+homepage = "https://acorn.imaging.xin/"
+min_version = "0.23.0"
